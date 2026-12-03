@@ -4,6 +4,10 @@
 
 Release headings version the repository; the collector carries its own `scriptVersion`, named in each `mongooseCollect.zsh` bullet.
 
+### 0.0.3 (Unreleased)
+
+- `mongooseCollect.zsh` 0.0.6: the handoff line reveals the `~/Downloads` copy in Finder (`open -R`) once `sudo cat` succeeds
+
 ### 0.0.2 (14-Nov-2026)
 
 - Add a fictional sample report, `examples/mongoose-sample-report.md`

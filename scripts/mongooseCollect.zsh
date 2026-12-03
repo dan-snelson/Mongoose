@@ -82,6 +82,11 @@
 #       characters, without echoing the value; Parameter 6 stops the script before staging
 #       Parameter 7 is accepted only from 1m to 30d (43200m, 720h); otherwise 36h is used
 #
+#   Version 0.0.6, 03-Dec-2026, Dan K. Snelson (@dan-snelson)
+#       The handoff line reveals the ~/Downloads copy in Finder with open -R once sudo cat
+#       succeeds: ( umask 077; sudo cat <archive> > ~/Downloads/<name> && open -R
+#       ~/Downloads/<name> ); open runs as the pasting user, never as root
+#
 ####################################################################################################
 
 
@@ -102,7 +107,7 @@ export PATH=/usr/bin:/bin:/usr/sbin:/sbin
 umask 077
 
 # Script Version
-scriptVersion="0.0.5"
+scriptVersion="0.0.6"
 
 # Script Name (prefixes every log line)
 scriptName="Mongoose Collect"
@@ -1095,9 +1100,10 @@ notice "Complete with ${warningCount} warning(s); transfer '${archivePath}' for 
 # link planted at the destination gains nothing, and the copy is user-owned without chown or
 # chmod. ~ is printed literally and expands in the pasting user's shell, so no username is
 # resolved, printed or logged; the script runs none of it. The line runs sudo, so the pasting
-# user must be an administrator.
+# user must be an administrator. Only once sudo cat succeeds, open -R reveals the copy in Finder,
+# running as the pasting user.
 notice "To attach the archive in a chat app, paste this line as the logged-in user (not root), who must be an administrator, since it runs sudo:"
-print -r -- "( umask 077; sudo cat ${(q-)archivePath} > ~/Downloads/${(q-)archivePath:t} )"
+print -r -- "( umask 077; sudo cat ${(q-)archivePath} > ~/Downloads/${(q-)archivePath:t} && open -R ~/Downloads/${(q-)archivePath:t} )"
 notice "The copy holds the same sensitive data as the archive; ~/Downloads is not synced by iCloud Drive's Desktop & Documents Folders, so do not use ~/Desktop or ~/Documents; delete both copies once attached"
 
 exit 0
