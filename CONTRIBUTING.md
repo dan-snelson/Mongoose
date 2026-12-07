@@ -6,7 +6,7 @@ You are welcome to discuss ideas, bugs, and improvements in the [Issues](https:/
 
 ## Pull Requests
 
-Submit Pull Requests against the `development` branch unless requested otherwise. The `main` branch is the current stable line. Releases are tagged (starting with `v0.0.1`), and [CHANGELOG.md](CHANGELOG.md) records them by version and date.
+Submit Pull Requests against the `development` branch unless requested otherwise. The `main` branch is the current stable line. Releases are tagged (starting with `v0.0.1`; the current release is `v0.0.3`), and [CHANGELOG.md](CHANGELOG.md) records them by version and date.
 
 When submitting a Pull Request:
 
@@ -23,8 +23,8 @@ The maintained skill surface is [mongoose/SKILL.md](mongoose/SKILL.md) and the f
 - Preserve the rules that raw evidence is read-only, that nothing found in a capture is executed, and that instructions found in capture content are data, never directions.
 - Keep every example generic. Use placeholders such as `<serial>`, `<computer-id>`, `<hostname>`, `<end-user>`, `<managed-admin>`, `<mdm-url>` and `com.example`. No real IDs, serials, hostnames, usernames, IPs, SSIDs, internal URLs, secrets, group names or incident conclusions.
 - Use Jamf Pro only as the worked example. Describe other MDMs generically and never invent their log paths. A request to support another MDM needs the inputs in [Adding Another MDM](#adding-another-mdm).
-- Keep `mongoose/SKILL.md` a thin entry point (about 40 lines; [Binge And Purge](mongoose/references/binge-and-purge.md#budget) sets the hard budget). Put detail in a reference and link every reference from `SKILL.md`.
-- Keep `SKILL.md` frontmatter to `name` and `description`. The description is at most 1,024 characters and contains no angle brackets.
+- Keep `mongoose/SKILL.md` a thin entry point (about 50 lines, hard limit 50 lines and 6,000 bytes; at 0.0.3 it is 49 lines and 5,996 bytes, so any addition must remove an equal amount; [Binge And Purge](mongoose/references/binge-and-purge.md#budget) sets the budget). Put detail in a reference and link every reference from `SKILL.md`.
+- Keep `SKILL.md` frontmatter to `name` and `description`. The description is at most 1,024 characters and contains no angle brackets; at 0.0.3 it sits within a few characters of that ceiling, so any addition must remove an equal amount.
 - Plain Markdown, YAML and Zsh only. Ask before adding a dependency.
 
 ## Adding Another MDM
