@@ -57,7 +57,7 @@ print -r -- "mongoose @ $skill"
 7. **5. Cross-cutting observations.** Patterns across findings, including the script-deployment lens. With a sysdiagnose, cover crashes and hangs, performance, power and thermal, network, storage, and security and privacy; mark unavailable categories and why.
 8. **6. Limitations and missing evidence.** Missing artifacts, collection failures, truncation, short log coverage, snapshot age, uncertain time context and untested assumptions.
 9. **Mac Admin context (interview only).** Table of the Mac Admin's answers. Method: [Admin Interview](admin-interview.md).
-10. **7. Recommended next steps.** P1, P2 and P3 items. Frame every configuration or endpoint change as a recommendation for the owning team, or as a direct fix when Mac Admin context shows the Mac Admin owns it. Then one round of read-only, paste-ready Zsh follow-up commands, in groups.
+10. **7. Recommended next steps.** P1, P2 and P3 items. Frame every configuration or endpoint change as a recommendation for the owning team, or, when Mac Admin context shows the Mac Admin owns it, as a recommended direct fix for the Mac Admin; never apply it. Then one round of read-only, paste-ready Zsh follow-up commands, in groups.
 
 ## Script-Deployment Lens
 
