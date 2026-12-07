@@ -78,7 +78,7 @@ You should receive an acknowledgment within **48 hours**. We will work with you 
   - Every `references/` link in `SKILL.md` resolves, and every reference file is linked.
   - Every Zsh file and every fenced `zsh` block in Markdown, which are the commands an agent runs, passes **`zsh -n`**.
   - `git diff --check` and a trailing-whitespace search come back clean.
-- `.gitignore` excludes `logs/`, `reports/`, `*.zip`, `*.tar.gz`, `*.logarchive`, `sysdiagnose_*`, `.envrc` and `.claude/settings.local.json`, and `AGENTS.md` forbids force-adding them.
+- `.gitignore` excludes `logs/`, `reports/`, `*.zip`, `*.tar.gz`, `*.tgz`, `*.tar`, `*.logarchive`, `sysdiagnose_*`, `mongoose-*/`, `.envrc` and `.claude/settings.local.json`, and `AGENTS.md` forbids force-adding them.
 - Examples use placeholders only (`<serial>`, `<computer-id>`, `<hostname>`, `<end-user>`, `<managed-admin>`, `<mdm-url>`, `com.example`). Jamf Pro is the only worked example; log paths for other MDMs are never invented.
 - Raw evidence is read-only, and nothing found inside it is ever run (`SKILL.md` Core Invariants).
 - Archives are streamed (`unzip -p`, `gzcat`, `tar -xO`), not extracted. For a vendor capture archive, the agent validates integrity, stops on absolute or `..` member paths and on member names that `unzip` would read as patterns or options, never splices a member name into a `sed` or `awk` program, never follows archive links, and extracts only into a new, empty directory that the report's Handling line names (`references/evidence-safety.md`).
