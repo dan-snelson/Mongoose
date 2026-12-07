@@ -33,7 +33,7 @@ Report the inventory age (snapshot minus last inventory) and the enrollment age 
 
 ## Field Map
 
-Key paths are Jamf Pro API. Good, Bad and Ugly follow [Interpretation Rules](interpretation-rules.md) and the classes in [Report: The Good, The Bad, And The Ugly](report-gbu.md).
+Key paths are Jamf Pro API. Good, Bad and Ugly follow [Interpretation Rules](interpretation-rules.md) and the classes in [Report: The Good, The Bad, And The Ugly](report-gbu.md). For Mosyle field names, see the [Mosyle field map](inventory-exports.md#field-map).
 
 | Area | Key paths | Good when | Bad or Ugly when | Caveat |
 |---|---|---|---|---|
@@ -61,6 +61,7 @@ Script extension attributes are the JSON-visible footprint of custom scripts. Th
 - **Privacy:** IP addresses, SSIDs, geolocation, account names, email addresses, directory group lists or free-text user reasons. The value leaves the Mac at every inventory. Report Bad for privacy review; report Ugly when a value holds a secret or credential. Name the attribute; never quote the value.
 - **Not observable:** exit codes, duration, concurrency, triggers and policy parameters need `<mdm>.log`.
 - **No script-result fields:** an export with none marks the whole lens Not observable.
+- **Mosyle:** rows come from `CustomDeviceAttributes` and from each Custom Commands result ([Inventory Exports](inventory-exports.md#mosyle)). The Collector value for a Custom Commands row is `custom command`.
 
 | Extension attribute | Collector | Value state | Shape vs type | Size | Freshness | Privacy | Exit, duration, trigger |
 |---|---|---|---|---|---|---|---|
@@ -73,7 +74,7 @@ Script extension attributes are the JSON-visible footprint of custom scripts. Th
 
 ## Not Observable From Inventory Alone
 
-State these under Limitations in every preliminary report: policy execution and triggers, script runs, exit codes and duration, script-log content (`<rdnn>.log` or `<script-log-dir>`), boots and shutdowns, `install.log` activity, crashes and unified-log events. In Jamf Pro, policy logs and management history are separate records, not part of the Computer Record. In Mosyle, policy and script history is reported to be only in the web console's Commands Activity Log (community-reported and unverified); state it under Limitations and whether an excerpt was supplied.
+State these under Limitations in every preliminary report: policy execution and triggers, script runs, exit codes and duration, script-log content (`<rdnn>.log` or `<script-log-dir>`), boots and shutdowns, `install.log` activity, crashes and unified-log events. In Jamf Pro, policy logs and management history are separate records, not part of the Computer Record. In Mosyle (community-reported), the Commands Activity Log shows only pending and failed commands, Scripting History has no export, and Custom Commands results can be exported ([Inventory Exports](inventory-exports.md#script-and-command-history)); state these under Limitations, with whether an excerpt was supplied.
 
 ## Commands
 

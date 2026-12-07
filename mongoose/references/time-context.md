@@ -33,8 +33,9 @@ Keep these distinct in notes, citations and the report:
 | Unified log (`log show`) | Rendered in the zone passed to `--timezone` | Yes | Yes | Always pass `--timezone` and state the zone |
 | Collector compact exports (`*-mdm-agent.log`, `*-selfserviceplus.log`) | `YYYY-MM-DD HH:MM:SS.fff` local time (`log show --style compact`, no `--timezone`) | Yes | No | Normalize with the manifest `Time zone`; Modified is export time, not agent activity |
 | Sysdiagnose file name | Capture start with an explicit UTC offset | Yes | Yes | Confirm against `sysdiagnose.log` |
-| MDM inventory JSON | ISO 8601 or epoch, per field | Yes | Usually UTC | Record the snapshot time the export states |
+| MDM inventory JSON | ISO 8601 or epoch, per field; epoch may be held as a string | Yes | Usually UTC | Record the snapshot time the export states |
 | MDM inventory CSV | As exported, per column | Varies | Often none | Without an offset, unanchored: ask for the export's time zone ([Inventory Exports](inventory-exports.md#csv-exports)) |
+| Mosyle console CSV and Commands Activity Log | `hh:mm AM - MM/DD/YYYY` (CSV) or `hh:mm AM - MM/DD/YY` (Activity Log); no seconds | Yes | None | Unanchored: anchor on a shared field in a JSON export of the same Mac, else ask ([Inventory Exports](inventory-exports.md#mosyle)) |
 | Console history excerpt | As the console displays it | Varies | Console time zone, often unstated | Use the zone shown; unstated means ask. Server-side send time, not client execution |
 | `Terminal Saved Output*.txt` | Only what the commands printed | Varies | Varies | Treat as a later capture, not incident evidence |
 
