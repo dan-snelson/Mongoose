@@ -6,7 +6,7 @@ Mongoose is an [Agent Skill](https://agentskills.io) for Claude Code and Codex. 
 
 ## Supported Versions
 
-Mongoose tags its releases (starting with `v0.0.1`), and [CHANGELOG.md](CHANGELOG.md) records each by version and date. Only the current `main` branch receives security updates.
+Mongoose tags its releases (starting with `v0.0.1`) — current version `v0.0.3` — and [CHANGELOG.md](CHANGELOG.md) records each by version and date. Only the current `main` branch receives security updates.
 
 - Current stable: **`main`**
 - Current prerelease line: **`development`**

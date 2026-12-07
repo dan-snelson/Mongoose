@@ -1,4 +1,4 @@
-# Mongoose
+# Mongoose (0.0.3)
 > Mongoose delivers a deep, under-the-hood audit of your MDM policies, focusing on how custom script deployments affect your Mac fleet.
 
 ![Mongoose](images/Mongoose_Hero.jpeg "Mongoose")
