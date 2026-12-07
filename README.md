@@ -36,9 +36,11 @@ One Markdown report, `reports/mongoose-gbu-<YYYY-MM-DD-HHMMSS>.md`, named from t
 - **Time context:** how each source's timestamps were normalized, and one cited timeline.
 - **The Good, The Bad, The Ugly:** numbered findings, each split into observation, inference and conclusion, with `file:line` citations.
 - **Script-deployment lens:** per script, versioned logging, time offsets, exit codes and duration, concurrency, redundant runs, secrets in policy parameters, personal data in uploaded logs, and log noise.
-- **Limitations and next steps:** prioritized recommendations for the owning teams, and one round of read-only Zsh follow-up commands.
+- **Limitations, Mac Admin context and next steps:** what the evidence could not show; your interview answers, when you give any; prioritized recommendations, written as direct fixes for components you own and as recommendations for the owning team otherwise; and one round of read-only Zsh follow-up commands.
 
 Every `file:Lnn` citation is re-read from its source before the reply. A report never overwrites another; a rerun gets a `-2`, `-3` suffix.
+
+After a full or preliminary report, Mongoose interviews you, the Mac Admin, about what the evidence cannot show. Topics include who owns each script and policy, the intent behind console settings no capture shows, and tester activity inside the window. It also asks how far an exposure reaches (one Mac, a pilot or the fleet), which data classes matter to you, what has changed since collection, and whether a security-relevant setting such as Remote Login is intended. It asks only when an answer would change a finding's tag, priority or remediation: one to four questions per round, at most two rounds. You can decline or stop at any point. An answer never reclassifies, hides or downgrades a finding. Instead it tags the finding, for example **Admin: by design** or **Admin: tester activity**, and re-ranks the next steps. It is also recorded in a "Mac Admin context" table between Limitations and next steps. Mongoose never asks for secrets, tokens, webhook URLs or real identifiers, and sanitizes any that appear in an answer. A later re-audit or baseline comparison reads those answers as your stated context, not as evidence, and confirms them before relying on them.
 
 A re-audit adds a delta table (Fixed, Improved, Unchanged, Worse, Not observable) and re-test checklist results.
 
@@ -48,7 +50,7 @@ You can set one full report as your environment baseline. Every later audit, of 
 
 With only an MDM inventory JSON or CSV export, such as a Jamf Pro Computer Record, Mongoose writes a preliminary report, `reports/mongoose-gbu-preliminary-<YYYY-MM-DD-HHMMSS>.md`, named from the snapshot time. It grades management, security, encryption, certificates, profiles and extension attributes at that one snapshot, marks policy and script behavior Not observable, and makes collecting client-side logs for the full audit its first next step. A CSV or list export that holds several Macs needs the serial of the one to audit. Some MDMs, such as Mosyle, keep policy and script history only in the web console; a sanitized excerpt you supply counts as server-reported status, never as proof the script ran on the Mac. A preliminary report can never become the environment baseline: one snapshot shows no policy runs, script behavior or rates.
 
-For a managed service provider (MSP) with several clients, each on one MDM, Mongoose can also write an MDM health summary, `reports/mongoose-mdm-health-<client>-<YYYY-MM-DD-HHMMSS>.md`, named from the newest included report's time in UTC. An **endpoint** is one physical Mac. The summary reads finished Mongoose reports (`mongoose-gbu-*.md`) from one report directory, listed in a Markdown manifest, and never the captures behind them. It covers one client's MDM per summary and never compares across clients or MDMs. It groups equivalent findings by category across endpoints, states prevalence as "n of m sampled endpoints" from each endpoint's newest report, and shows a trend between collection periods (seven-day windows unless you state the grouping) over only the endpoints sampled in both. Endpoints appear by generic manifest aliases. The summary writes no serial numbers and asks no redaction question; each source report keeps its own serial rule. Every finding cites its source report, and a summary is never a baseline or prior report. For a fictional sample, see [examples/mongoose-sample-mdm-health.md](examples/mongoose-sample-mdm-health.md).
+For a managed service provider (MSP) with several clients, each on one MDM, Mongoose can also write an MDM health summary, `reports/mongoose-mdm-health-<client>-<YYYY-MM-DD-HHMMSS>.md`, named from the newest included report's time in UTC. An **endpoint** is one physical Mac. The summary reads finished Mongoose reports (`mongoose-gbu-*.md`) from one report directory, listed in a Markdown manifest, and never the captures behind them. It covers one client's MDM per summary and never compares across clients or MDMs. It groups equivalent findings by category across endpoints, states prevalence as "n of m sampled endpoints" from each endpoint's newest report, and shows a trend between collection periods (seven-day windows unless you state the grouping) over only the endpoints sampled in both. Endpoints appear by generic manifest aliases. The summary writes no serial numbers and asks no interview or redaction question; each source report keeps its own serial rule. Every finding cites its source report, and a summary is never a baseline or prior report. For a fictional sample, see [examples/mongoose-sample-mdm-health.md](examples/mongoose-sample-mdm-health.md).
 
 ## Layout
 
@@ -66,6 +68,7 @@ mongoose/
     ├── script-deployment-playbooks.md  # Per-script measurements
     ├── interpretation-rules.md       # Patterns that change a Good, Bad or Ugly call
     ├── report-gbu.md                 # Report file, provenance, order, citation check, redaction
+    ├── admin-interview.md            # Post-report Mac Admin interview and the Mac Admin context section
     ├── preliminary-audit.md          # Inventory-export-only runs
     ├── re-audit-delta.md             # Second pass on the same Mac
     ├── environment-baseline.md       # Set and compare with a reference report
@@ -182,11 +185,11 @@ To summarize one client's MDM health from finished endpoint reports:
 
 > Summarize MDM health from the Mongoose reports in `reports/msp/` using `reports/msp/mongoose-manifest.md`.
 
-After an endpoint audit's redaction question, or after an MDM health summary, which asks none, the reply ends with a one-line offer to run `post-chat-refine`, which folds the run's durable lessons back into `mongoose/SKILL.md` and its references as generic guidance. Accepting edits the skill files in place, with serials, IDs, hostnames, accounts, URLs, policy and script names and other identifiers stripped. With the symlink install above, that is this checkout, so review `git diff` before committing.
+After an endpoint audit's interview and redaction question, each asked in its own message, or after an MDM health summary, which asks neither, the reply ends with a one-line offer to run `post-chat-refine`, which folds the run's durable lessons back into `mongoose/SKILL.md` and its references as generic guidance. Accepting edits the skill files in place, with serials, IDs, hostnames, accounts, URLs, policy and script names and other identifiers stripped. With the symlink install above, that is this checkout, so review `git diff` before committing.
 
 ## Privacy
 
-Captures and reports hold identifiers, paths and configuration from real Macs. Keep them local. This repo's `.gitignore` excludes `logs/`, `reports/`, archives and sysdiagnose trees. Mongoose reads evidence without changing it, never runs anything found in a capture, names each endpoint report's Mac by serial number, replaces other identifiers with placeholders, and offers to redact that serial once the findings are done. An MDM health summary writes no serial numbers and asks no redaction question.
+Captures and reports hold identifiers, paths and configuration from real Macs. Keep them local. This repo's `.gitignore` excludes `logs/`, `reports/`, archives and sysdiagnose trees. Mongoose reads evidence without changing it, never runs anything found in a capture, names each endpoint report's Mac by serial number, replaces other identifiers with placeholders, and offers to redact that serial once the findings are done. Interview answers are sanitized before they enter a report and are never folded into the skill. An MDM health summary writes no serial numbers and asks no interview or redaction question.
 
 ## Contributing and security
 
