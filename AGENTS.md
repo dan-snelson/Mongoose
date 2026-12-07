@@ -6,7 +6,7 @@ This repo holds Mongoose, an organization-neutral Agent Skill. It audits MDM pol
 
 ## Skill Location
 
-- `mongoose/SKILL.md`: entry point. Keep it thin (about 50 lines, under 6,000 bytes): when to use, core invariants, workflow, which reference to load when.
+- `mongoose/SKILL.md`: entry point. Keep it thin (about 50 lines, under 6,000 bytes; at 0.0.3 it is 49 lines and 5,996 bytes, so any addition must remove an equal amount): when to use, core invariants, workflow, which reference to load when.
 - `mongoose/references/`: detail, loaded on demand. Link every file from `SKILL.md`.
 - `mongoose/agents/openai.yaml`: Codex display metadata.
 - `scripts/mongooseCollect.zsh`: client-side collector that builds the `.zip` bundle Mongoose reads. It sits outside the skill; `SKILL.md` does not link it.
