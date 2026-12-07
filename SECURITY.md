@@ -6,7 +6,7 @@ Mongoose is an [Agent Skill](https://agentskills.io) for Claude Code and Codex. 
 
 ## Supported Versions
 
-Mongoose tags its releases (starting with `v0.0.1`), and [CHANGELOG.md](CHANGELOG.md) records each by version and date. Only the current `main` branch receives security updates.
+Mongoose tags its releases (starting with `v0.0.1`) — current version `v0.0.3` — and [CHANGELOG.md](CHANGELOG.md) records each by version and date. Only the current `main` branch receives security updates.
 
 - Current stable: **`main`**
 - Current prerelease line: **`development`**
@@ -78,7 +78,7 @@ You should receive an acknowledgment within **48 hours**. We will work with you 
   - Every `references/` link in `SKILL.md` resolves, and every reference file is linked.
   - Every Zsh file and every fenced `zsh` block in Markdown, which are the commands an agent runs, passes **`zsh -n`**.
   - `git diff --check` and a trailing-whitespace search come back clean.
-- `.gitignore` excludes `logs/`, `reports/`, `*.zip`, `*.tar.gz`, `*.logarchive`, `sysdiagnose_*`, `.envrc` and `.claude/settings.local.json`, and `AGENTS.md` forbids force-adding them.
+- `.gitignore` excludes `logs/`, `reports/`, `*.zip`, `*.tar.gz`, `*.tgz`, `*.tar`, `*.logarchive`, `sysdiagnose_*`, `mongoose-*/`, `.envrc` and `.claude/settings.local.json`, and `AGENTS.md` forbids force-adding them.
 - Examples use placeholders only (`<serial>`, `<computer-id>`, `<hostname>`, `<end-user>`, `<managed-admin>`, `<mdm-url>`, `com.example`). Jamf Pro is the only worked example; log paths for other MDMs are never invented.
 - Raw evidence is read-only, and nothing found inside it is ever run (`SKILL.md` Core Invariants).
 - Archives are streamed (`unzip -p`, `gzcat`, `tar -xO`), not extracted. For a vendor capture archive, the agent validates integrity, stops on absolute or `..` member paths and on member names that `unzip` would read as patterns or options, never splices a member name into a `sed` or `awk` program, never follows archive links, and extracts only into a new, empty directory that the report's Handling line names (`references/evidence-safety.md`).
@@ -99,6 +99,7 @@ You should receive an acknowledgment within **48 hours**. We will work with you 
   - It creates a new, unpredictably named staging directory with `mktemp -d`, never reuses an existing path, and on failure removes only the staging directory it created.
   - It never overwrites one collected file with another: a member name already in use gets a `-<n>-` prefix, and a file named twice is copied once.
   - It rejects Parameters 4, 5, 6 and 8 when they hold control characters, without echoing the value: a rejected Parameter 4 is neither collected nor appended to, a rejected Parameter 5 or 8 is recorded in the manifest as "value not shown", and a rejected Parameter 6 stops the script before staging.
+  - It stops before staging when Parameter 4, 5, 6 or 8 still holds a documentation placeholder (a Parameter 5 predicate only on a quoted placeholder holding a hyphen or space), and echoes only the matched placeholder, which can hold only letters, digits, spaces, `_`, `.` and `-`.
   - It validates Parameter 7 against `<number>m`, `h` or `d`, from `1m` to `30d` (`720h`, `43200m`), before passing it to `log show`, and otherwise falls back to `36h`.
   - When Parameter 5 is empty, it reads `profiles list` to detect the MDM vendor and never records the enrollment server address: it stays out of stdout, the script log and the manifest, which name only the vendor. When the detected vendor has no known agent log source, it collects `/var/log/jamf.log` only if that file exists, warns, and notes the fallback in the manifest; it never guesses another path.
   - It trims leading and trailing whitespace from Parameter 5 and accepts a file path only as an absolute path. It rejects a value that looks like a relative path (starts with `~` or `.`, or ends in `.log` or `.log.<n>`, with no predicate operator or keyword) and never echoes a rejected value. Any other relative value is treated as a predicate, so `log show` rejects it, the export is recorded as failed, and the value appears in the manifest as a predicate.
@@ -107,7 +108,7 @@ You should receive an acknowledgment within **48 hours**. We will work with you 
   - It appends to the reverse-domain script log only when that file already exists and is outside Parameter 8.
   - Its manifest omits hostnames, usernames and IP addresses.
   - It builds the archive inside the staging directory, tests it with `unzip -t` and sets it to mode `600` there, then publishes it with `link`, which fails rather than replace, update or follow anything already at the archive path. It prints the archive's SHA-256.
-  - On success, it prints one paste-ready line, `( umask 077; sudo cat <archive> > ~/Downloads/<name> )`, that copies the archive to the pasting user's `~/Downloads`. Root only reads the archive; the redirection runs as the pasting user, so root never writes into the user's directory, a link planted at the destination gains nothing, and the copy is user-owned with mode `600` through the umask. It runs none of the line, prints it to stdout only, never to the script log, and prints `~` literally, so no username is resolved or logged.
+  - On success, it prints one paste-ready line, `( umask 077; sudo cat <archive> > ~/Downloads/<name> && open -R ~/Downloads/<name> )`, that copies the archive to the pasting user's `~/Downloads` and, only after the copy succeeds, reveals it in Finder with `open -R`, which runs as the pasting user. Root only reads the archive; the redirection runs as the pasting user, so root never writes into the user's directory, a link planted at the destination gains nothing, and the copy is user-owned with mode `600` through the umask. It runs none of the line, prints it to stdout only, never to the script log, and prints `~` literally, so no username is resolved or logged.
 - Changes are reviewed with attention to shell quoting in documented commands, untrusted capture handling, report destinations, what post-chat-refine may write, and the collector's root privileges.
 
 ## Disclosure Policy

@@ -30,6 +30,7 @@
 #       sudo zsh mongooseCollect.zsh / '' '' '' '' '' '' /var/log/managed
 #   or, with an MDM agent that logs only to Unified Logging (Parameter 5 as a predicate):
 #       sudo zsh mongooseCollect.zsh / '' '' /var/log/org.churchofjesuschrist.log 'process == "<mdm-agent-process>"'
+#   Replace every <...> placeholder first; Parameters 4, 5, 6 and 8 stop the script on one.
 #
 ####################################################################################################
 #
@@ -82,6 +83,15 @@
 #       characters, without echoing the value; Parameter 6 stops the script before staging
 #       Parameter 7 is accepted only from 1m to 30d (43200m, 720h); otherwise 36h is used
 #
+#   Version 0.0.6, 03-Dec-2026, Dan K. Snelson (@dan-snelson)
+#       The handoff line reveals the ~/Downloads copy in Finder with open -R once sudo cat
+#       succeeds: ( umask 077; sudo cat <archive> > ~/Downloads/<name> && open -R
+#       ~/Downloads/<name> ); open runs as the pasting user, never as root
+#       Parameters 4, 5, 6 and 8 that still hold a documentation placeholder, such as
+#       /var/log/<your script log> or process == "<mdm-agent-process>", stop the script before
+#       staging instead of building an incomplete bundle; only the placeholder is echoed
+#       (contributed by @bigdoodr, PR #13)
+#
 ####################################################################################################
 
 
@@ -102,7 +112,7 @@ export PATH=/usr/bin:/bin:/usr/sbin:/sbin
 umask 077
 
 # Script Version
-scriptVersion="0.0.5"
+scriptVersion="0.0.6"
 
 # Script Name (prefixes every log line)
 scriptName="Mongoose Collect"
@@ -733,6 +743,36 @@ preFlight "Running as root; proceeding …"
 
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+# Pre-flight Check: Unreplaced placeholders (Parameters 4, 5, 6 and 8)
+#   A value still holding a documentation placeholder, such as /var/log/<your script log> or
+#   process == "<mdm-agent-process>", stops the script before staging, so an example pasted
+#   unchanged never builds an incomplete bundle. Only the placeholder itself is echoed.
+#   Parameter 5 is not trimmed yet at this point, hence the ^[[:space:]]*/ path test; a
+#   Parameter 5 predicate stops only on a quoted placeholder holding a hyphen or a space, so
+#   plist text such as "<key>" and unspaced comparisons such as processID<pid still pass.
+#   Parameters 4 and 8 holding control characters were already cleared at parse time, and
+#   Parameters 5 and 6 are checked for them later; either way, both patterns admit only
+#   letters, digits, space, _, . and -, so the echoed match never holds one.
+#   A single-word quoted predicate placeholder, such as "<agent>", is let through on purpose:
+#   it falls through to the existing empty-export handling, where log show matches no entries
+#   and the export is recorded as missing.
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+placeholderPathPattern='<[[:alpha:]][[:alnum:] _.-]*>'
+placeholderPredicatePattern='"<[[:alpha:]][[:alnum:] _.-]*[- ][[:alnum:] _.-]*>"'
+for placeholderParam placeholderValue in 4 "${scriptLog}" 5 "${mdmLogParam}" 6 "${outputDir}" 8 "${scriptLogDir}"; do
+    placeholderPattern="${placeholderPathPattern}"
+    if [[ "${placeholderParam}" == "5" ]] && ! [[ "${placeholderValue}" =~ '^[[:space:]]*/' ]]; then
+        placeholderPattern="${placeholderPredicatePattern}"
+    fi
+    if [[ "${placeholderValue}" =~ ${placeholderPattern} ]]; then
+        fatal "Parameter ${placeholderParam} still holds the placeholder '${MATCH}'; replace it with a real value and run again; exiting."
+    fi
+done
+
+
+
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 # Pre-flight Check: Script log
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
@@ -1095,9 +1135,10 @@ notice "Complete with ${warningCount} warning(s); transfer '${archivePath}' for 
 # link planted at the destination gains nothing, and the copy is user-owned without chown or
 # chmod. ~ is printed literally and expands in the pasting user's shell, so no username is
 # resolved, printed or logged; the script runs none of it. The line runs sudo, so the pasting
-# user must be an administrator.
+# user must be an administrator. Only once sudo cat succeeds, open -R reveals the copy in Finder,
+# running as the pasting user.
 notice "To attach the archive in a chat app, paste this line as the logged-in user (not root), who must be an administrator, since it runs sudo:"
-print -r -- "( umask 077; sudo cat ${(q-)archivePath} > ~/Downloads/${(q-)archivePath:t} )"
+print -r -- "( umask 077; sudo cat ${(q-)archivePath} > ~/Downloads/${(q-)archivePath:t} && open -R ~/Downloads/${(q-)archivePath:t} )"
 notice "The copy holds the same sensitive data as the archive; ~/Downloads is not synced by iCloud Drive's Desktop & Documents Folders, so do not use ~/Desktop or ~/Documents; delete both copies once attached"
 
 exit 0

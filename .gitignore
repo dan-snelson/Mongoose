@@ -2,8 +2,11 @@ logs/
 reports/
 *.zip
 *.tar.gz
+*.tgz
+*.tar
 *.logarchive
 sysdiagnose_*
+mongoose-*/
 .envrc
 .claude/settings.local.json
 .DS_Store

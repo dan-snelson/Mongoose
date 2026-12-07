@@ -171,6 +171,19 @@ csvrows "$csv" | jq -r '.[0] as $h | .[1:] as $r | "data rows\t\($r | length)", 
 csvrows "$csv" | jq --arg c '<column-number>' --arg s '<serial>' 'to_entries[1:][] | select(.value[$c | tonumber - 1] == $s) | .key'  # data-row number
 ```
 
+### Mosyle Projections
+
+For [Mosyle](inventory-exports.md#mosyle). The `paths(. == $s)` line above gives the record's indices.
+
+```zsh
+jq '[.response[].devices[]] | length' "$inventory"  # device count
+# Allowlisted status, never activation_bypass or an identity field; dates as UTC.
+jq --argjson n '<n>' --argjson m '<m>' '.response[$n].devices[$m] | {management: (.ManagementStatus | fromjson? // null), update: (.OSUpdateStatus | fromjson? // null), cdaBytes: (.CustomDeviceAttributes // "" | tostring | utf8bytelength)} + {is_supervised, status, enrollment_type, is_deleted, lostmode_status, osversion, BuildVersion, AvailableOSUpdates, productkeyupdate, SystemIntegrityProtectionEnabled, isActivationLockEnabled, DeviceAttestationStatus, LockdownMode, available_disk, total_disk, percent_disk, usertype, TimeZone} + (with_entries(select(.key | startswith("date_"))) | map_values((tonumber? | todate) // .))' "$inventory"
+# Console date to UTC. %S pins seconds to 00; use %y for the Activity Log's two-digit year.
+epoch=$(TZ='<iana-zone>' date -j -f '%S %I:%M %p - %m/%d/%Y' '00 <value>' '+%s')
+date -u -r "$epoch" '+%Y-%m-%dT%H:%M:%SZ'
+```
+
 ### Preliminary Audit Projections
 
 For [Preliminary Audit](preliminary-audit.md). Key paths are Jamf Pro API; map them for other shapes.

@@ -63,6 +63,7 @@ At SKILL.md Step 1, when `reports/mongoose-baseline.md` exists:
 - Expect a different serial number. If it matches the baseline's, ask whether a re-audit delta was meant. Skip this check when the baseline report redacted the serial.
 - Apply the comparability checks in [Re-Audit Delta](re-audit-delta.md#5-check-comparability-before-judging), skill version included, plus model and architecture, MDM agent version, and scope or ring.
 - A preliminary audit compares only areas both reports observe. Mark the rest Not observable.
+- Read the baseline report's Mac Admin context as the Mac Admin's stated context, not evidence about this Mac. Before re-asking a question it already answers, confirm it still holds ([Admin Interview](admin-interview.md)).
 
 ## Delta Vs. Baseline
 

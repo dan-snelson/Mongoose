@@ -133,5 +133,5 @@ Handle each one explicitly. Never fail silently.
 When the session does not allow writes yet, such as plan mode or a read-only sandbox:
 
 - Do Steps 1-6 with streaming reads only.
-- Defer the report write, the citation check, any isolated extraction, the baseline record and the redaction edit. List them as pending steps in the plan.
+- Defer the report write, the citation check, any isolated extraction, the baseline record, the interview edits and the redaction edit. List them as pending steps in the plan.
 - Never write the report somewhere else to get around the limit. If `reports/` cannot be written at all, deliver the report inline and say why.

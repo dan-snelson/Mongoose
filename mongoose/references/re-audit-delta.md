@@ -16,6 +16,7 @@ To compare a different Mac with the environment's reference report, use [Environ
 
 - Treat every prior finding as a hypothesis to re-test against both captures, not a conclusion to copy.
 - Re-derive wording, counts and conclusions from the evidence.
+- Carry the prior report's Mac Admin context answers forward as stated context. Confirm one with the Mac Admin when the new evidence contradicts it ([Admin Interview](admin-interview.md)).
 
 ## 3. Verify Stated Changes
 

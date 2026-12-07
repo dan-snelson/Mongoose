@@ -1,4 +1,4 @@
-# Mongoose
+# Mongoose (0.0.3)
 > Mongoose delivers a deep, under-the-hood audit of your MDM policies, focusing on how custom script deployments affect your Mac fleet.
 
 ![Mongoose](images/Mongoose_Hero.jpeg "Mongoose")
@@ -36,9 +36,11 @@ One Markdown report, `reports/mongoose-gbu-<YYYY-MM-DD-HHMMSS>.md`, named from t
 - **Time context:** how each source's timestamps were normalized, and one cited timeline.
 - **The Good, The Bad, The Ugly:** numbered findings, each split into observation, inference and conclusion, with `file:line` citations.
 - **Script-deployment lens:** per script, versioned logging, time offsets, exit codes and duration, concurrency, redundant runs, secrets in policy parameters, personal data in uploaded logs, and log noise.
-- **Limitations and next steps:** prioritized recommendations for the owning teams, and one round of read-only Zsh follow-up commands.
+- **Limitations, Mac Admin context and next steps:** what the evidence could not show; your interview answers, when you give any; prioritized recommendations, written as direct fixes for components you own and as recommendations for the owning team otherwise; and one round of read-only Zsh follow-up commands.
 
 Every `file:Lnn` citation is re-read from its source before the reply. A report never overwrites another; a rerun gets a `-2`, `-3` suffix.
+
+After a full or preliminary report, Mongoose interviews you, the Mac Admin, about what the evidence cannot show. Topics include who owns each script and policy, the intent behind console settings no capture shows, and tester activity inside the window. It also asks how far an exposure reaches (one Mac, a pilot or the fleet), which data classes matter to you, what has changed since collection, and whether a security-relevant setting such as Remote Login is intended. It asks only when an answer would change a finding's tag, priority or remediation: one to four questions per round, at most two rounds. You can decline or stop at any point. An answer never reclassifies, hides or downgrades a finding. Instead it tags the finding, for example **Admin: by design** or **Admin: tester activity**, and re-ranks the next steps. It is also recorded in a "Mac Admin context" table between Limitations and next steps. Mongoose never asks for secrets, tokens, webhook URLs or real identifiers, and sanitizes any that appear in an answer. A later re-audit or baseline comparison reads those answers as your stated context, not as evidence, and confirms them before relying on them.
 
 A re-audit adds a delta table (Fixed, Improved, Unchanged, Worse, Not observable) and re-test checklist results.
 
@@ -46,9 +48,9 @@ For a fictional sample re-audit that shows every section, see [examples/mongoose
 
 You can set one full report as your environment baseline. Every later audit, of any Mac, then adds a delta vs. baseline and tags each finding In baseline or Off-baseline. The baseline never hides or downgrades a finding. Mongoose stores only a pointer and the report's SHA-256 in `reports/mongoose-baseline.md`, and asks before using a report that has changed since.
 
-With only an MDM inventory JSON or CSV export, such as a Jamf Pro Computer Record, Mongoose writes a preliminary report, `reports/mongoose-gbu-preliminary-<YYYY-MM-DD-HHMMSS>.md`, named from the snapshot time. It grades management, security, encryption, certificates, profiles and extension attributes at that one snapshot, marks policy and script behavior Not observable, and makes collecting client-side logs for the full audit its first next step. A CSV or list export that holds several Macs needs the serial of the one to audit. Some MDMs, such as Mosyle, keep policy and script history only in the web console; a sanitized excerpt you supply counts as server-reported status, never as proof the script ran on the Mac. A preliminary report can never become the environment baseline: one snapshot shows no policy runs, script behavior or rates.
+With only an MDM inventory JSON or CSV export, such as a Jamf Pro Computer Record, Mongoose writes a preliminary report, `reports/mongoose-gbu-preliminary-<YYYY-MM-DD-HHMMSS>.md`, named from the snapshot time. It grades management, security, encryption, certificates, profiles and extension attributes at that one snapshot, marks policy and script behavior Not observable, and makes collecting client-side logs for the full audit its first next step. A CSV or list export that holds several Macs needs the serial of the one to audit. Some MDMs, such as Mosyle, keep policy and script history only in the web console; a sanitized excerpt you supply counts as server-reported status, never as proof the script ran on the Mac. For Mosyle, that can be a Commands Activity Log excerpt or a Custom Commands results CSV; the Activity Log shows only pending and failed commands, never completed ones. A preliminary report can never become the environment baseline: one snapshot shows no policy runs, script behavior or rates.
 
-For a managed service provider (MSP) with several clients, each on one MDM, Mongoose can also write an MDM health summary, `reports/mongoose-mdm-health-<client>-<YYYY-MM-DD-HHMMSS>.md`, named from the newest included report's time in UTC. An **endpoint** is one physical Mac. The summary reads finished Mongoose reports (`mongoose-gbu-*.md`) from one report directory, listed in a Markdown manifest, and never the captures behind them. It covers one client's MDM per summary and never compares across clients or MDMs. It groups equivalent findings by category across endpoints, states prevalence as "n of m sampled endpoints" from each endpoint's newest report, and shows a trend between collection periods (seven-day windows unless you state the grouping) over only the endpoints sampled in both. Endpoints appear by generic manifest aliases. The summary writes no serial numbers and asks no redaction question; each source report keeps its own serial rule. Every finding cites its source report, and a summary is never a baseline or prior report. For a fictional sample, see [examples/mongoose-sample-mdm-health.md](examples/mongoose-sample-mdm-health.md).
+For a managed service provider (MSP) with several clients, each on one MDM, Mongoose can also write an MDM health summary, `reports/mongoose-mdm-health-<client>-<YYYY-MM-DD-HHMMSS>.md`, named from the newest included report's time in UTC. An **endpoint** is one physical Mac. The summary reads finished Mongoose reports (`mongoose-gbu-*.md`) from one report directory, listed in a Markdown manifest, and never the captures behind them. It covers one client's MDM per summary and never compares across clients or MDMs. It groups equivalent findings by category across endpoints, states prevalence as "n of m sampled endpoints" from each endpoint's newest report, and shows a trend between collection periods (seven-day windows unless you state the grouping) over only the endpoints sampled in both. Endpoints appear by generic manifest aliases. The summary writes no serial numbers and asks no interview or redaction question; each source report keeps its own serial rule. Every finding cites its source report, and a summary is never a baseline or prior report. For a fictional sample, see [examples/mongoose-sample-mdm-health.md](examples/mongoose-sample-mdm-health.md).
 
 ## Layout
 
@@ -66,6 +68,7 @@ mongoose/
     ├── script-deployment-playbooks.md  # Per-script measurements
     ├── interpretation-rules.md       # Patterns that change a Good, Bad or Ugly call
     ├── report-gbu.md                 # Report file, provenance, order, citation check, redaction
+    ├── admin-interview.md            # Post-report Mac Admin interview and the Mac Admin context section
     ├── preliminary-audit.md          # Inventory-export-only runs
     ├── re-audit-delta.md             # Second pass on the same Mac
     ├── environment-baseline.md       # Set and compare with a reference report
@@ -99,7 +102,9 @@ ln -s "$PWD/mongoose" ~/.agents/skills/mongoose
 
 A copied `mongoose/` directory also works, but each report's provenance then reads `mongoose @ copied install` instead of a commit.
 
-**Claude desktop app (chat):** add the `mongoose/` directory as a skill through the app's skills settings, uploading a ZIP of that directory built from this checkout with `zip -r mongoose.zip mongoose`. This is a copied install, so each report's provenance reads `mongoose @ copied install`. The report arrives as a file to download; keep it out of any git repository.
+**Claude desktop app (chat or Cowork):** add the `mongoose/` directory as a skill under **Customize > Skills**, uploading a ZIP of that directory built from this checkout with `zip -r mongoose.zip mongoose`, so `mongoose/` is the ZIP's root folder. This is a copied install, so each report's provenance reads `mongoose @ copied install`. The report arrives as a file to download; keep it out of any git repository.
+
+To update, build a fresh ZIP and upload it the same way. "Upload new version" under **Settings > Plugins** has been seen to replace only `SKILL.md`, which leaves `references/` at the old version.
 
 [`scripts/mongooseCollect.zsh`](scripts/mongooseCollect.zsh) is not part of the skill, and the skill never runs it. Don't copy it into your skills directory; run it on each Mac you audit, as described in [Collect](#collect).
 
@@ -130,15 +135,17 @@ sudo zsh scripts/mongooseCollect.zsh / '' '' '' '' '' '' /var/log/managed
 sudo zsh scripts/mongooseCollect.zsh / '' '' /var/log/org.churchofjesuschrist.log 'process == "<mdm-agent-process>"'
 ```
 
+Replace every `<...>` placeholder before you run a command. When Parameter 4, 5, 6 or 8 still holds one, such as `/var/log/<your script log>` or `"<mdm-agent-process>"`, the script names the parameter and the placeholder and stops before staging, rather than build an incomplete bundle; in a Parameter 5 predicate, a quoted placeholder is caught only when it holds a hyphen or space, such as `"<mdm-agent-process>"`.
+
 The result is `/var/tmp/mongoose-<serial>-<YYYY-MM-DD-HHMMSS>.zip`, readable by root only. The script stops rather than replace anything already at that path. Each member is named `<serial>-<YYYY-MM-DD-HHMMSS>-<log>`; when two logs share a file name, the later one becomes `<serial>-<YYYY-MM-DD-HHMMSS>-<n>-<log>`. A Parameter 8 log is named by its path under that directory, with `/` replaced by `_` (`a/x.log` becomes `a_x.log`); the manifest's `source` column keeps each original path. Rotated files are collected only when named `<log>.<n>`, `<log>.<n>.gz` or `<log>.<n>.bz2`, in numeric order. A Parameter 5 predicate export is named `<serial>-<YYYY-MM-DD-HHMMSS>-mdm-agent.log`, and its manifest `source` is the `log show` command. The script never writes into the Parameter 8 directory: it stops before staging when the output directory is that directory or under it. The script prints the archive's path and SHA-256, and appends its own log lines to the reverse-domain script log only when that file already exists and is outside Parameter 8.
 
 On success, the script also prints a paste-ready handoff line with the real archive path. Paste it as the logged-in user, not root, to get a copy you can attach in a chat app:
 
 ```zsh
-( umask 077; sudo cat /var/tmp/mongoose-<serial>-<YYYY-MM-DD-HHMMSS>.zip > ~/Downloads/mongoose-<serial>-<YYYY-MM-DD-HHMMSS>.zip )
+( umask 077; sudo cat /var/tmp/mongoose-<serial>-<YYYY-MM-DD-HHMMSS>.zip > ~/Downloads/mongoose-<serial>-<YYYY-MM-DD-HHMMSS>.zip && open -R ~/Downloads/mongoose-<serial>-<YYYY-MM-DD-HHMMSS>.zip )
 ```
 
-`sudo` only reads the archive. The redirection runs as you, under `umask 077`, so root never writes into your home folder, a link planted at the destination gains nothing, and the copy is yours with mode `600`, readable only by you, without `chown` or `chmod`. `~` expands in your shell, so the script never resolves or logs a username, and it runs none of the line; it goes to stdout only, never to the script log. A Parameter 6 path with spaces is printed shell-quoted. `~/Downloads` is not synced by iCloud Drive's Desktop & Documents Folders, so don't use `~/Desktop` or `~/Documents`. The line runs `sudo`, so the logged-in user must be an administrator; for a standard user, an administrator pastes it from an admin account (the copy then lands in that admin's `~/Downloads`), or the archive moves off the Mac through your MDM's upload path, and when the collector runs from an MDM policy, the line lands in the policy log, not in front of the user.
+`sudo` only reads the archive. The redirection runs as you, under `umask 077`, so root never writes into your home folder, a link planted at the destination gains nothing, and the copy is yours with mode `600`, readable only by you, without `chown` or `chmod`. Only after the copy succeeds, `open -R` opens Finder with the copy selected. `~` expands in your shell, so the script never resolves or logs a username, and it runs none of the line; it goes to stdout only, never to the script log. A Parameter 6 path with spaces is printed shell-quoted. `~/Downloads` is not synced by iCloud Drive's Desktop & Documents Folders, so don't use `~/Desktop` or `~/Documents`. The line runs `sudo`, so the logged-in user must be an administrator; for a standard user, an administrator pastes it from an admin account (the copy then lands in that admin's `~/Downloads`), or the archive moves off the Mac through your MDM's upload path, and when the collector runs from an MDM policy, the line lands in the policy log, not in front of the user.
 
 > **NOTE:** Moving the archive off the Mac is _up to you_; it holds the same sensitive data as any capture, and so does the `~/Downloads` copy from the handoff line. Delete both once the archive is attached or moved.
 
@@ -150,9 +157,9 @@ Mongoose activates when a request matches its description. You can also call it 
 |---|---|
 | Claude Code | `/mongoose` or "Run a Mongoose GBU audit …" |
 | Codex | `$mongoose` or "Run a Mongoose GBU audit …" |
-| Claude desktop app (chat) | Attach the copy, then ask: "Run a Mongoose GBU audit on the attached bundle …" |
+| Claude desktop app (chat or Cowork) | Attach the copy, then ask: "Run a Mongoose GBU audit on the attached bundle …" |
 
-In the Claude desktop app (chat): install the skill ([Install](#install)), run the collector on the Mac ([Collect](#collect)), paste the handoff line it prints, then attach the `~/Downloads` copy.
+In the Claude desktop app (chat or Cowork): install the skill ([Install](#install)), run the collector on the Mac ([Collect](#collect)), paste the handoff line it prints, then attach the `~/Downloads` copy.
 
 Put captures in the git-ignored `logs/` directory, then ask:
 
@@ -182,11 +189,11 @@ To summarize one client's MDM health from finished endpoint reports:
 
 > Summarize MDM health from the Mongoose reports in `reports/msp/` using `reports/msp/mongoose-manifest.md`.
 
-After an endpoint audit's redaction question, or after an MDM health summary, which asks none, the reply ends with a one-line offer to run `post-chat-refine`, which folds the run's durable lessons back into `mongoose/SKILL.md` and its references as generic guidance. Accepting edits the skill files in place, with serials, IDs, hostnames, accounts, URLs, policy and script names and other identifiers stripped. With the symlink install above, that is this checkout, so review `git diff` before committing.
+After an endpoint audit's interview and redaction question, each asked in its own message, or after an MDM health summary, which asks neither, the reply ends with a one-line offer to run `post-chat-refine`, which folds the run's durable lessons back into `mongoose/SKILL.md` and its references as generic guidance. Accepting edits the skill files in place, with serials, IDs, hostnames, accounts, URLs, policy and script names and other identifiers stripped. With the symlink install above, that is this checkout, so review `git diff` before committing.
 
 ## Privacy
 
-Captures and reports hold identifiers, paths and configuration from real Macs. Keep them local. This repo's `.gitignore` excludes `logs/`, `reports/`, archives and sysdiagnose trees. Mongoose reads evidence without changing it, never runs anything found in a capture, names each endpoint report's Mac by serial number, replaces other identifiers with placeholders, and offers to redact that serial once the findings are done. An MDM health summary writes no serial numbers and asks no redaction question.
+Captures and reports hold identifiers, paths and configuration from real Macs. Keep them local. This repo's `.gitignore` excludes `logs/`, `reports/`, archives and sysdiagnose trees. Mongoose reads evidence without changing it, never runs anything found in a capture, names each endpoint report's Mac by serial number, replaces other identifiers with placeholders, and offers to redact that serial once the findings are done. Interview answers are sanitized before they enter a report and are never folded into the skill. An MDM health summary writes no serial numbers and asks no interview or redaction question.
 
 ## Contributing and security
 
