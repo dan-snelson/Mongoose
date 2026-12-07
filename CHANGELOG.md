@@ -4,7 +4,7 @@
 
 Release headings version the repository; the collector carries its own `scriptVersion`, named in each `mongooseCollect.zsh` bullet.
 
-### 0.0.3 (Unreleased)
+### 0.0.3 (07-Dec-2026)
 
 - `mongooseCollect.zsh` 0.0.6: the handoff line reveals the `~/Downloads` copy in Finder (`open -R`) once `sudo cat` succeeds
 - Skill: Mac Admin interview (`references/admin-interview.md`), new Workflow Step 9 after a full or preliminary report and its citation check. It asks one to four questions per round, at most two rounds, only where an answer changes a finding's tag, priority or remediation. Topics: ownership, intent behind unverified console settings, tester activity, how far an exposure reaches, data classes that matter, changes since collection and intended security settings. The Mac Admin can decline or stop at any point, and the interview never runs for an MDM health summary. It never asks for secrets or real identifiers. Answers are Mac Admin statements, never evidence. They tag findings (**Admin: by design**, **accepted**, **intended**, **already changed (`<YYYY-MM-DD>`)**, **tester activity**) without reclassifying, suppressing or downgrading them. They also re-rank next steps, reframing handoffs as direct fixes when the Mac Admin owns the component, and are recorded in a new "Mac Admin context" report section between Limitations and Recommended next steps. Re-audits and baseline comparisons read them as stated context and confirm them before relying on them; post-chat-refine never folds them into the skill. The redaction prompt becomes Step 10 and the post-chat-refine offer Step 11, each in its own message
