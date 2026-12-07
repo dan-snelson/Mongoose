@@ -1,4 +1,4 @@
-# Mongoose: The Good, The Bad, and The Ugly
+# Mongoose (0.0.3): The Good, The Bad, and The Ugly
 
 > **Sample report.** This constructed re-audit illustrates Mongoose's format with an independent fictional workflow. All scenario-specific events, dates, measurements, Mac Admin answers and citation numbers are synthetic. Script labels are fictional; versions, device metadata, identities and hashes use placeholders. Standard log names, macOS paths and inventory keys retain their technical meanings. No supporting captures are provided. Real reports stay in the git-ignored `reports/` directory.
 
