@@ -34,7 +34,7 @@ Only with two or more periods. Compare each period with the one before it, newes
 
 ## Close
 
-Re-read every cited `<report-file>:L<n>`, confirming ID and class, then re-hash. Ask no redaction question: the summary holds no serial. End the closing reply with the SKILL.md Step 10 offer: one line, in the reply, never the file, not repeated once declined.
+Re-read every cited `<report-file>:L<n>`, confirming ID and class, then re-hash. Ask no redaction question: the summary holds no serial. End the closing reply with the SKILL.md Step 11 offer: one line, in the reply, never the file, not repeated once declined.
 
 ## Skeleton
 
