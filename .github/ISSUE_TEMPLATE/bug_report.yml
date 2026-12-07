@@ -84,8 +84,10 @@ body:
       label: What were you running?
       options:
         - Full GBU audit
-        - Preliminary audit (MDM inventory JSON only)
+        - Preliminary audit (MDM inventory JSON, list-shaped JSON or CSV only)
         - Re-audit with delta vs prior audit
+        - Mac Admin interview (after a report)
+        - MDM health summary (endpoint roll-up)
         - Setting or comparing an environment baseline
         - post-chat-refine or binge-and-purge
         - mongooseCollect.zsh (client-side collector)
@@ -106,7 +108,7 @@ body:
         - install.log
         - Self Service+ unified log export
         - App Auto-Patch or EPM audit logs
-        - MDM inventory JSON export (for example a Jamf Pro Computer Record)
+        - MDM inventory export, JSON or CSV (for example a Jamf Pro Computer Record or a Mosyle console CSV)
         - Apple sysdiagnose
         - Terminal Saved Output transcripts
         - Prior Mongoose report
@@ -135,6 +137,7 @@ body:
       description: Jamf Pro is Mongoose's worked example; other MDMs are handled generically.
       options:
         - Jamf Pro
+        - Mosyle
         - Another MDM
         - Not applicable
     validations:
@@ -153,6 +156,9 @@ body:
         - Finding classification as Good, Bad or Ugly (interpretation-rules.md)
         - Report structure or file naming (report-gbu.md)
         - Preliminary audit (preliminary-audit.md)
+        - Inventory exports, including Mosyle (inventory-exports.md)
+        - Mac Admin interview (admin-interview.md)
+        - MDM health summary (mdm-health references)
         - Re-audit delta (re-audit-delta.md)
         - Environment baseline (environment-baseline.md)
         - Sysdiagnose analysis (sysdiagnose references)

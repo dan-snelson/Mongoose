@@ -50,7 +50,8 @@ body:
         - Script-deployment lens or playbooks
         - Finding classification (interpretation rules)
         - Report format (GBU sections, timeline, delta tables)
-        - Preliminary audit (MDM inventory JSON)
+        - Preliminary audit (MDM inventory JSON or CSV)
+        - Mac Admin interview
         - Re-audit or environment baseline
         - MDM health summary (endpoint roll-up)
         - Sysdiagnose analysis
