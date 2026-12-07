@@ -102,7 +102,9 @@ ln -s "$PWD/mongoose" ~/.agents/skills/mongoose
 
 A copied `mongoose/` directory also works, but each report's provenance then reads `mongoose @ copied install` instead of a commit.
 
-**Claude desktop app (chat):** add the `mongoose/` directory as a skill through the app's skills settings, uploading a ZIP of that directory built from this checkout with `zip -r mongoose.zip mongoose`. This is a copied install, so each report's provenance reads `mongoose @ copied install`. The report arrives as a file to download; keep it out of any git repository.
+**Claude desktop app (chat or Cowork):** add the `mongoose/` directory as a skill under **Customize > Skills**, uploading a ZIP of that directory built from this checkout with `zip -r mongoose.zip mongoose`, so `mongoose/` is the ZIP's root folder. This is a copied install, so each report's provenance reads `mongoose @ copied install`. The report arrives as a file to download; keep it out of any git repository.
+
+To update, build a fresh ZIP and upload it the same way. "Upload new version" under **Settings > Plugins** has been seen to replace only `SKILL.md`, which leaves `references/` at the old version.
 
 [`scripts/mongooseCollect.zsh`](scripts/mongooseCollect.zsh) is not part of the skill, and the skill never runs it. Don't copy it into your skills directory; run it on each Mac you audit, as described in [Collect](#collect).
 
@@ -133,6 +135,8 @@ sudo zsh scripts/mongooseCollect.zsh / '' '' '' '' '' '' /var/log/managed
 sudo zsh scripts/mongooseCollect.zsh / '' '' /var/log/org.churchofjesuschrist.log 'process == "<mdm-agent-process>"'
 ```
 
+Replace every `<...>` placeholder before you run a command. When Parameter 4, 5, 6 or 8 still holds one, such as `/var/log/<your script log>` or `"<mdm-agent-process>"`, the script names the parameter and the placeholder and stops before staging, rather than build an incomplete bundle; in a Parameter 5 predicate, a quoted placeholder is caught only when it holds a hyphen or space, such as `"<mdm-agent-process>"`.
+
 The result is `/var/tmp/mongoose-<serial>-<YYYY-MM-DD-HHMMSS>.zip`, readable by root only. The script stops rather than replace anything already at that path. Each member is named `<serial>-<YYYY-MM-DD-HHMMSS>-<log>`; when two logs share a file name, the later one becomes `<serial>-<YYYY-MM-DD-HHMMSS>-<n>-<log>`. A Parameter 8 log is named by its path under that directory, with `/` replaced by `_` (`a/x.log` becomes `a_x.log`); the manifest's `source` column keeps each original path. Rotated files are collected only when named `<log>.<n>`, `<log>.<n>.gz` or `<log>.<n>.bz2`, in numeric order. A Parameter 5 predicate export is named `<serial>-<YYYY-MM-DD-HHMMSS>-mdm-agent.log`, and its manifest `source` is the `log show` command. The script never writes into the Parameter 8 directory: it stops before staging when the output directory is that directory or under it. The script prints the archive's path and SHA-256, and appends its own log lines to the reverse-domain script log only when that file already exists and is outside Parameter 8.
 
 On success, the script also prints a paste-ready handoff line with the real archive path. Paste it as the logged-in user, not root, to get a copy you can attach in a chat app:
@@ -153,9 +157,9 @@ Mongoose activates when a request matches its description. You can also call it 
 |---|---|
 | Claude Code | `/mongoose` or "Run a Mongoose GBU audit …" |
 | Codex | `$mongoose` or "Run a Mongoose GBU audit …" |
-| Claude desktop app (chat) | Attach the copy, then ask: "Run a Mongoose GBU audit on the attached bundle …" |
+| Claude desktop app (chat or Cowork) | Attach the copy, then ask: "Run a Mongoose GBU audit on the attached bundle …" |
 
-In the Claude desktop app (chat): install the skill ([Install](#install)), run the collector on the Mac ([Collect](#collect)), paste the handoff line it prints, then attach the `~/Downloads` copy.
+In the Claude desktop app (chat or Cowork): install the skill ([Install](#install)), run the collector on the Mac ([Collect](#collect)), paste the handoff line it prints, then attach the `~/Downloads` copy.
 
 Put captures in the git-ignored `logs/` directory, then ask:
 
